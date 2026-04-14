@@ -1,0 +1,1076 @@
+{
+  "name": "Tugas 7 - Implementasi AI - Ahmad Muadz",
+  "nodes": [
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.from.id }}",
+        "text": "Chisa sedang memproses request Anda, harap tunggu sebentar.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -304,
+        608
+      ],
+      "id": "d91ddd7c-70c8-4c17-bf2d-0f092707d889",
+      "name": "Respon Cepat",
+      "webhookId": "e13df948-25ab-4976-b996-39b94ed307c3",
+      "credentials": {
+        "telegramApi": {
+          "id": "6LDuiC4i4GYn64bo",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "06f2a039-c437-4c7c-aed2-6193d41bf007"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dddd8c6b-7d7d-4b34-aae2-c9ee37313d67",
+                    "leftValue": "={{ $json.message.caption }}",
+                    "rightValue": "video",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f6213134-024c-4772-ba91-e01ec4aa2fb3",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "gambar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -304,
+        400
+      ],
+      "id": "23b3246c-7105-4128-be9e-4f524df2ca6e",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e0499b8d-1d7f-454c-a5b9-e1946e26e2ed",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "/start",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        240
+      ],
+      "id": "ffd01d8f-f5f7-484b-a249-12bdbebff66f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a99c8e21-781d-4ae4-8c68-deab6267fb0b",
+              "name": "tanggal",
+              "value": "={{ new Date($json.message.date * 1000).toLocaleDateString('id-ID') }}",
+              "type": "string"
+            },
+            {
+              "id": "bf4b9ac8-7881-4e9c-9a98-5349d5ca947b",
+              "name": "tema",
+              "value": "konten tentang kopi",
+              "type": "string"
+            },
+            {
+              "id": "75fcd938-ff5c-425c-97cc-e3c17a11562d",
+              "name": "waktu",
+              "value": "={{ new Date($json.message.date * 1000).toLocaleTimeString('id-ID') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        224
+      ],
+      "id": "4f61fcb0-7611-4d1c-9aa9-2575cc241097",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "Harap ketik /start untuk memulai.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "393e667b-f423-431a-b513-203cd3e51a49",
+      "name": "Format salah (False)",
+      "webhookId": "c39702ee-17ed-49a6-b588-b7fa3f47fcc2",
+      "credentials": {
+        "telegramApi": {
+          "id": "6LDuiC4i4GYn64bo",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Buatkan 3 ide konten harian berdasarkan data berikut:\n\nTanggal: {{$json.tanggal}}\nWaktu: {{$json.waktu}}\nTema: {{$json.tema}}\n\nWAJIB output hanya dalam format JSON array valid.\nJANGAN tambahkan penjelasan, markdown, heading, atau teks lain.\n\nFormat harus persis seperti ini:\n[\n  {\n    \"time_slot\": \"08:00\",\n    \"title\": \"judul konten\",\n    \"focus\": \"tujuan konten\"\n  },\n  {\n    \"time_slot\": \"12:00\",\n    \"title\": \"judul konten\",\n    \"focus\": \"tujuan konten\"\n  },\n  {\n    \"time_slot\": \"18:00\",\n    \"title\": \"judul konten\",\n    \"focus\": \"tujuan konten\"\n  }\n]\n\n\n",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        624,
+        224
+      ],
+      "id": "d4592fba-31d5-4fdd-ae0c-52059445e796",
+      "name": "Membuat Ide Konten"
+    },
+    {
+      "parameters": {
+        "chatId": "=1899661743",
+        "text": "=🕒 {{ $json.time_slot }}\n📌 {{ $json.title }}\n🎯 {{ $json.focus }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1232,
+        224
+      ],
+      "id": "bb0ad845-5dac-4fe3-bc91-1e2da0d60abd",
+      "name": "Kirim Ide ke Tim",
+      "webhookId": "7ef721ee-e44f-4ea4-9f80-578c78f667b0",
+      "credentials": {
+        "telegramApi": {
+          "id": "6LDuiC4i4GYn64bo",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0f905222-b5bd-4100-a148-b0a771666a95",
+              "name": "prompt",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        448
+      ],
+      "id": "89f3c6d2-a7f0-4b08-9b97-d0ea4c398a01",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "011a8ea8-5d5e-4a3a-a460-5bb26b78367e",
+              "name": "api_key",
+              "value": "fc66f04d44aecf11b283d22e4cd57c77",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        448
+      ],
+      "id": "a4814b19-b78c-46a4-b455-15edb8b5cdc5",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/jobs/createTask",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.api_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify({\n    \"model\": \"grok-imagine/text-to-image\",\n    \"input\": {\n      \"prompt\": $('Edit Fields1').item.json.prompt,\n      \"aspect_ratio\": \"3:2\"\n    }\n  })\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        416,
+        448
+      ],
+      "id": "040d10d9-a984-4d8e-9517-024ea5d18bf0",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        448
+      ],
+      "id": "fb1c4c0a-2a78-4357-a99c-7f44064a4dfd",
+      "name": "Wait",
+      "webhookId": "a5facfb4-fe63-406e-9c81-6031059f26a9"
+    },
+    {
+      "parameters": {
+        "url": "https://api.kie.ai/api/v1/jobs/recordInfo",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "taskId",
+              "value": "={{$json.data.taskId}}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Edit Fields2').item.json.api_key }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "58d66786-8486-4fed-a097-5cb6ee92aa68",
+      "name": "Mendapatkan Status Generate",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        832,
+        448
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "db9a5dec-997b-4c3f-9582-37c9bbeb19ff",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "=success",
+              "rightValue": "={{ $json.data.state }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "26d59bc4-e56b-40d4-bcc2-4c5915c0025c",
+      "name": "Check Jika Generate Sudah Selesai",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1040,
+        448
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = JSON.parse($json.data.resultJson);\n\nreturn [{\n  img1: result.resultUrls[0] || null,\n  img2: result.resultUrls[1] || null,\n  img3: result.resultUrls[2] || null,\n  img4: result.resultUrls[3] || null\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1264,
+        432
+      ],
+      "id": "ae008d5e-6ff4-483b-afb0-0db7db191196",
+      "name": "Format Result"
+    },
+    {
+      "parameters": {
+        "jsCode": "const urls = [\n  $json.img1,\n  $json.img2,\n  $json.img3,\n  $json.img4\n].filter(Boolean);\n\n// jadikan 1 URL = 1 item\nreturn urls.map((url, index) => ({\n  json: {\n    url,\n    index: index + 1\n  }\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        432
+      ],
+      "id": "e0da0db7-8bad-42ed-9a88-7cdbb71fbe4f",
+      "name": "Loop Image"
+    },
+    {
+      "parameters": {
+        "url": "={{$json.url}}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1664,
+        432
+      ],
+      "id": "98eafeb8-0225-47ea-900d-f8a89845aeae",
+      "name": "Download Gambar"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1872,
+        432
+      ],
+      "id": "d8a0b883-1fa7-4887-84a2-1484368f078c",
+      "name": "Kirim Gambar",
+      "webhookId": "280810a6-c0e2-4982-8828-7ff14e19b303",
+      "credentials": {
+        "telegramApi": {
+          "id": "6LDuiC4i4GYn64bo",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.photo[0].file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        704
+      ],
+      "id": "cc59665e-cbe4-4381-b766-1482fa15a400",
+      "name": "Get a file",
+      "webhookId": "8a10aa78-8500-4f40-b7d0-52471f024721",
+      "credentials": {
+        "telegramApi": {
+          "id": "6LDuiC4i4GYn64bo",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1680,
+        688
+      ],
+      "id": "09bc3c0e-55cd-49ff-b55f-b8ae55b94a83",
+      "name": "Send a video",
+      "webhookId": "3896b5a6-b542-485b-a0e2-ebf680907f04",
+      "credentials": {
+        "telegramApi": {
+          "id": "6LDuiC4i4GYn64bo",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        624,
+        64
+      ],
+      "id": "c3f767d8-58de-46a0-8b2c-5d8d29312f34",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "mIIKRvQcU6Jzs5vz",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.text || \"\";\n\nconst matches = [...text.matchAll(/\\[\\s*[\\s\\S]*?\\]/g)];\n\nif (!matches.length) {\n  return [{ json: { error: \"JSON tidak ditemukan\", raw: text } }];\n}\n\nlet result = [];\n\nfor (const match of matches) {\n  try {\n    const arr = JSON.parse(match[0]);\n    result.push(...arr);\n  } catch (e) {}\n}\n\nreturn result.map(item => ({ json: item }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        992,
+        224
+      ],
+      "id": "c6c3657d-a9f7-4e3d-b78a-6627345525f4",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e3de51be-2b50-4fd1-b4ee-7ecc3ed1cc09",
+              "leftValue": "={{ $json.data.state }}",
+              "rightValue": "success",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1264,
+        704
+      ],
+      "id": "7cef18c1-aca2-4cbd-965c-0b821c47a307",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        832,
+        704
+      ],
+      "id": "47ca9d91-978e-4def-807d-f842f092a7c5",
+      "name": "Wait1",
+      "webhookId": "454c4219-0a77-4292-bf76-6f5090fd346f"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/runway/generate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": " Bearer 7c8af412f54df48d8ecc7d83e7dec7ea"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $json.video_prompt || 'smooth animation cinematic zoom' }}\",\n  \"imageUrl\": \"{{ $json.image_url }}\",\n  \"duration\": 5,\n  \"quality\": \"720p\",\n  \"aspectRatio\": \"9:16\",\n  \"waterMark\": \"\"\n}\n\n\n\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        624,
+        704
+      ],
+      "id": "2929d68a-c58d-4df2-8ddb-bfb24ca01656",
+      "name": "generate video"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.kie.ai/api/v1/runway/record-detail",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "taskId",
+              "value": "={{$json[\"data\"][\"taskId\"]}}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fc66f04d44aecf11b283d22e4cd57c77"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1040,
+        704
+      ],
+      "id": "5b206120-beff-4e17-9b09-f3df199e5aaa",
+      "name": "cek status"
+    },
+    {
+      "parameters": {
+        "url": "={{$json.data.videoInfo.videoUrl}}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1488,
+        688
+      ],
+      "id": "0fb8f089-b65b-4d10-a546-56b960dcf15b",
+      "name": "download video"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b015a9d3-97b9-4f81-b532-05c6d8492719",
+              "name": "image_url",
+              "value": "={{ 'https://api.telegram.org/file/8737258625:AAEmaI4qUhNX_moTEnd6aIxU0tEYQccAT4w/' + $json.result.file_path }}",
+              "type": "string"
+            },
+            {
+              "id": "31ab7a8c-7359-4410-b943-894dead98d60",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        704
+      ],
+      "id": "af74208c-ce44-413b-b2d7-5937ff36d425",
+      "name": "ambil image url"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "28536257-d970-48cb-a4d0-2a2234c351fd",
+              "name": "video_prompt",
+              "value": "={{ $json.message.caption }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        704
+      ],
+      "id": "f9cfedb7-7dad-4297-993c-c1b384b51847",
+      "name": "ambil caption "
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -496,
+        448
+      ],
+      "id": "1b9a8e79-7557-41f2-addd-2b832725b6d5",
+      "name": "Telegram Trigger",
+      "webhookId": "3f2021a0-5701-4fbc-a49f-1b8838e888ae",
+      "credentials": {
+        "telegramApi": {
+          "id": "6LDuiC4i4GYn64bo",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ambil caption ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format salah (False)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Membuat Ide Konten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Membuat Ide Konten": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Mendapatkan Status Generate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mendapatkan Status Generate": {
+      "main": [
+        [
+          {
+            "node": "Check Jika Generate Sudah Selesai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Jika Generate Sudah Selesai": {
+      "main": [
+        [
+          {
+            "node": "Format Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Result": {
+      "main": [
+        [
+          {
+            "node": "Loop Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Image": {
+      "main": [
+        [
+          {
+            "node": "Download Gambar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Gambar": {
+      "main": [
+        [
+          {
+            "node": "Kirim Gambar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "ambil image url",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Membuat Ide Konten",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Kirim Ide ke Tim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "download video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "cek status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "generate video": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cek status": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "download video": {
+      "main": [
+        [
+          {
+            "node": "Send a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ambil image url": {
+      "main": [
+        [
+          {
+            "node": "generate video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ambil caption ": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respon Cepat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a99bf4d0-f6c3-4876-8e32-62e42afa1034",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a99affa0b200d3bd7f9714ce772eaad0501d49cbfe2a1c7df8d1201f3db17261"
+  },
+  "id": "eGuka6sV4ZM6ZXnF",
+  "tags": []
+}
